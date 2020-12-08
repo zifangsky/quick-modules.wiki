@@ -12,12 +12,15 @@
 
 #### 请求头： ####
 
-无特殊要求。
+| 参数名       | 是否必须 | 类型   | 说明                                                         |
+| :----------- | :------- | :----- | ------------------------------------------------------------ |
+| access_token | 是       | String | 登录后返回的`access_token`（**请求头或者请求参数中携带都可以，其他携带方式可以参考：[https://easylimit.zifangsky.cn/#/get_started](https://easylimit.zifangsky.cn/#/get_started)**） |
 
 #### 请求参数: ####
 
 | 参数名       | 是否必须 | 类型   | 说明                                                         |
 | :----------- | :------- | :----- | ------------------------------------------------------------ |
+| access_token | 是       | String | 登录后返回的`access_token`（**请求头或者请求参数中携带都可以，其他携带方式可以参考：[https://easylimit.zifangsky.cn/#/get_started](https://easylimit.zifangsky.cn/#/get_started)**） |
 | current_page |          | String | **当前页**，比如`1`表示第一页，如果不填则默认查询第一页，如果填入的页数超过最大页面，则查询最后一页 |
 | page_size    |          | String | **每页展示数**，如果不填则默认为`10`                         |
 | sort_name    |          | String | **排序字段**，如果不填则默认为`id`                           |
@@ -31,37 +34,52 @@
 
 ```json
 {
-    "list": [
-        {
-            "id": 103,
-            "content": "在controller中执行 selectByUsername 方法，查询用户名：admin",
-            "type": 0,
-            "module": "",
-            "userId": 1,
-            "username": "超级管理员",
-            "startTime": "2019-03-20 17:47:16",
-            "takeTime": 4080
-        },
-        {
-            "id": 102,
-            "content": "在controller中执行 selectByUsername 方法，查询用户名：admin",
-            "type": 0,
-            "module": "",
-            "userId": 1,
-            "username": "超级管理员",
-            "startTime": "2019-03-20 17:35:34",
-            "takeTime": 9408
+    "code": "0000",
+    "msg": "处理成功",
+    "tid": "AJ2ID9wyxtqa",
+    "time": "2020-12-08 17:36:41",
+    "data": {
+        "list": [
+            {
+                "id": 130,
+                "content": "执行 selectByUsername 方法",
+                "type": 0,
+                "module": "",
+                "userId": 1,
+                "username": "超级管理员",
+                "startTime": "2020-12-08 14:41:43",
+                "takeTime": 8
+            },
+            {
+                "id": 129,
+                "content": "查询用户名【admin】的基本信息",
+                "type": 1,
+                "module": "用户模块",
+                "userId": 1,
+                "username": "超级管理员",
+                "startTime": "2020-12-08 14:41:43",
+                "takeTime": 8
+            },
+            {
+                "id": 128,
+                "content": "在controller中执行 selectByUsername 方法，查询用户名：admin",
+                "type": 0,
+                "module": "",
+                "userId": 1,
+                "username": "超级管理员",
+                "startTime": "2020-12-08 14:41:43",
+                "takeTime": 53
+            }
+        ],
+        "pageInfo": {
+            "count": 30,
+            "pageCount": 10,
+            "pageSize": 3,
+            "currentPage": 1,
+            "sortName": "id",
+            "sortOrder": "DESC"
         }
-    ],
-    "pageInfo": {
-        "count": 3,
-        "pageCount": 2,
-        "pageSize": 2,
-        "currentPage": 1,
-        "sortName": "id",
-        "sortOrder": "DESC"
-    },
-    "code": 200
+    }
 }
 ```
 
@@ -76,12 +94,10 @@
 
 #### 返回参数说明: ####
 
-| 参数名   | 类型         | 说明                                         |
-| :------- | :----------- | -------------------------------------------- |
-| code     | int          | 返回状态码。200：查询成功；500：查询出现异常 |
-| msg      | String       | 查询失败后的错误提示信息                     |
-| list     | List<SysLog> | 用户信息                                     |
-| pageInfo | PageInfo     | 分页信息                                     |
+| 参数名   | 类型           | 说明     |
+| :------- | :------------- | -------- |
+| list     | List\<SysLog\> | 用户信息 |
+| pageInfo | PageInfo       | 分页信息 |
 
 `SysLog`参数：
 

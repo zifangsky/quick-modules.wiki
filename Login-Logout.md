@@ -71,11 +71,6 @@
 
 #### 返回参数说明: ####
 
-| 参数名 | 类型   | 说明                                     |
-| :----- | :----- | ---------------------------------------- |
-| code   | int    | 返回状态码。200：发送成功；500：发送失败 |
-| msg    | String | 发送失败后的错误提示信息                 |
-
 
 
 ### 登录接口 ###
@@ -112,7 +107,29 @@
 
 ```json
 {
-    "code": 200
+    "code": "0000",
+    "msg": "处理成功",
+    "tid": "Aq29QrffKFZw",
+    "time": "2020-11-17 13:49:59",
+    "data": {
+        "access_token": "1.532256e08f83339fcaa15c924d68c8a28a5ef79f.600.1605592799",
+        "refresh_token": "2.ba3a3468e26ecdba4148e1264bcb6c84e691b500.31536000.1637128199",
+        "expires_in": 600,
+        "user_info": {
+            "username": "admin",
+            "name": "超级管理员",
+            "phone": "12345678909",
+            "email": "",
+            "userType": 1,
+            "institutionId": null,
+            "status": 0,
+            "isDel": false,
+            "loginIp": "127.0.0.1",
+            "loginTime": "2020-11-17 13:49:59",
+            "creator": null,
+            "createTime": "2017-08-10 00:00:01"
+        }
+    }
 }
 ```
 
@@ -121,8 +138,13 @@
 
 ```json
 {
-    "msg": "请求参数不能为空！",
-    "code": 500
+    "code": "1003",
+    "msg": "参数类型错误",
+    "tid": "A92IBcMxSybA",
+    "time": "2020-12-08 16:10:21",
+    "data": {
+        "msg": "请求参数「username」或者「password」不能为空！"
+    }
 }
 ```
 
@@ -130,17 +152,100 @@
 
 ```json
 {
-    "msg": "登录失败，用户名或密码错误！",
-    "code": 500
+    "code": "2002",
+    "msg": "账号名或密码错误",
+    "tid": "A42IBccnjsDQ",
+    "time": "2020-12-08 16:10:38",
+    "data": null
 }
 ```
 
 #### 返回参数说明:
 
-| 参数名 | 类型   | 说明                                     |
-| :----- | :----- | ---------------------------------------- |
-| code   | int    | 返回状态码。200：登录成功；500：登录失败 |
-| msg    | String | 登录失败后的错误提示信息                 |
+| 参数名        | 类型   | 说明                     |
+| :------------ | :----- | ------------------------ |
+| access_token  | String | `Access Token`           |
+| refresh_token | String | `Refresh Token`          |
+| expires_in    | int    | `Access Token`的过期时间 |
+| user_info     | Object | 当前登录用户的基本信息   |
+
+
+
+### 刷新`Access Token`接口 ###
+
+此接口用于刷新`Access Token`。
+
+#### 请求URL:
+
+`/refreshToken`
+
+#### 请求方式：
+
+- POST
+
+#### 请求头：
+
+无特殊要求。
+
+
+#### 请求参数:
+
+| 参数名        | 是否必须 | 类型   | 说明                                                         |
+| :------------ | :------- | :----- | ------------------------------------------------------------ |
+| refresh_token | 是       | String | 登录后返回的`refresh_token`                                  |
+
+#### 返回示例:
+
+**正确时返回:**
+
+```json
+{
+    "code": "0000",
+    "msg": "处理成功",
+    "tid": "AI2ICOmHUnfk",
+    "time": "2020-12-08 16:54:04",
+    "data": {
+        "access_token": "1.4c5a0ce50453754113a78beda5179ef5a1bd4925.600.1607418244",
+        "expires_in": 600,
+        "refresh_token": "2.135539a70712a21c55ce5e67653329a38caa3196.31536000.1638952666"
+    }
+}
+```
+
+**错误时返回示例一:**
+
+
+```json
+{
+    "code": "1003",
+    "msg": "参数类型错误",
+    "tid": "Aq2ICPIN5h8S",
+    "time": "2020-12-08 16:54:31",
+    "data": {
+        "msg": "请求参数「refresh_token」不能为空！"
+    }
+}
+```
+
+**错误时返回示例二:**
+
+```json
+{
+    "code": "1006",
+    "msg": "Refresh Token不可用",
+    "tid": "AE2ICOxVmpk0",
+    "time": "2020-12-08 16:54:13",
+    "data": null
+}
+```
+
+#### 返回参数说明:
+
+| 参数名        | 类型   | 说明                     |
+| :------------ | :----- | ------------------------ |
+| access_token  | String | `Access Token`           |
+| refresh_token | String | `Refresh Token`          |
+| expires_in    | int    | `Access Token`的过期时间 |
 
 
 
@@ -158,32 +263,38 @@
 
 #### 请求头： ####
 
-无特殊要求。
+| 参数名       | 是否必须 | 类型   | 说明                                                         |
+| :----------- | :------- | :----- | ------------------------------------------------------------ |
+| access_token | 是       | String | 登录后返回的`access_token`（**请求头或者请求参数中携带都可以，其他携带方式可以参考：[https://easylimit.zifangsky.cn/#/get_started](https://easylimit.zifangsky.cn/#/get_started)**） |
 
 #### 请求参数: ####
 
-无
+| 参数名       | 是否必须 | 类型   | 说明                                                         |
+| :----------- | :------- | :----- | ------------------------------------------------------------ |
+| access_token | 是       | String | 登录后返回的`access_token`（**请求头或者请求参数中携带都可以，其他携带方式可以参考：[https://easylimit.zifangsky.cn/#/get_started](https://easylimit.zifangsky.cn/#/get_started)**） |
 
-#### 返回示例: ####
+#### 返回示例： ####
 
-**正确时返回:**
+**正确时返回：**
 
 ```json
 {
-    "code": 200
+    "code": "0000",
+    "msg": "处理成功",
+    "tid": "A42IC7DxiVXM",
+    "time": "2020-12-08 16:38:12",
+    "data": null
 }
 ```
 
-**错误时返回:**
+**错误时返回：**
 
 ```json
 {
-   "code": 500
+    "name": "invalid_token",
+    "msg": "请求的Access Token或Refresh Token不可用！",
+    "code": 401
 }
 ```
 
 #### 返回参数说明: ####
-
-| 参数名 | 类型 | 说明                                         |
-| :----- | :--- | -------------------------------------------- |
-| code   | int  | 返回状态码。200：注销成功；500：注销出现异常 |
